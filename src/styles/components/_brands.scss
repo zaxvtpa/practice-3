@@ -1,10 +1,3 @@
-// Блок «Ремонт техники различных брендов».
-// Телефон (<768): слайдер Swiper, 9 карточек, точки, без кнопки.
-// Планшет (768+): сетка 3 колонки, свёрнуто 2 ряда (6 шт).
-// Десктоп (1440+): сетка 4 колонки, свёрнуто 2 ряда (8 шт).
-// Развёрнуто: все 11 карточек. Спец-селекторы `.brands .xxx` нужны,
-// чтобы перебить стили swiper/css, который подключается после наших.
-
 .brands {
   margin-top: 32px;
   background-color: $color-background;
@@ -12,7 +5,7 @@
   &__title {
     padding: 16px;
     background-color: $color-background-light;
-    border-top: 1px solid $color-line; // тонкая бирюзовая линия сверху
+    border-top: 1px solid $color-line;
     font-size: 14px;
     font-weight: 400;
     line-height: 1.4;
@@ -25,7 +18,6 @@
     padding: 16px 0 32px;
   }
 
-  // ----- телефон: слайдер -----
   .brands__list {
     list-style: none;
   }
@@ -33,7 +25,6 @@
   .brands__item {
     width: 240px;
 
-    // на телефоне по макету 9 карточек, 10-я и 11-я только для раскрытой сетки
     &:nth-child(n + 10) {
       display: none;
     }
@@ -73,7 +64,6 @@
     outline-offset: 2px;
   }
 
-  // точки слайдера
   .brands__swiper .brands__pagination {
     position: static;
     display: flex;
@@ -94,13 +84,11 @@
     }
   }
 
-  // кнопка «Показать все / Скрыть» на телефоне не нужна
   &__toggle {
     display: none;
   }
 }
 
-// ===== Планшет и выше: сетка вместо слайдера =====
 @media (min-width: $tablet-width) {
   .brands {
     &__title {
@@ -127,17 +115,14 @@
       margin: 0;
     }
 
-    // свёрнуто: 2 ряда по 3 карточки
     &:not(.brands--expanded) .brands__item:nth-child(n + 7) {
       display: none;
     }
 
-    // развёрнуто: показываем все 11
     &--expanded .brands__item:nth-child(n + 10) {
       display: block;
     }
 
-    // кнопка — тот же стиль, что у «Читать далее» (см. миксин more-button)
     &__toggle {
       @include more-button('.brands__toggle-icon', '.brands__toggle-text');
       margin-top: 24px;
@@ -146,7 +131,6 @@
       background: none;
     }
 
-    // развёрнуто: иконка смотрит вверх
     &--expanded &__toggle-icon {
       transform: rotate(180deg);
     }
@@ -157,7 +141,6 @@
   }
 }
 
-// ===== Десктоп: 4 колонки, свёрнуто 2 ряда по 4 =====
 @media (min-width: $desktop-width) {
   .brands {
     &__title,
@@ -171,7 +154,6 @@
       column-gap: 32px;
     }
 
-    // перебиваем правило планшета: тут свёрнуто 8, а не 6
     &:not(.brands--expanded) .brands__item:nth-child(n + 7):nth-child(-n + 8) {
       display: block;
     }

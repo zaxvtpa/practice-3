@@ -10,8 +10,6 @@
   }
 }
 
-// Кнопка-ссылка с иконкой: «Читать далее», «Показать все / Скрыть».
-// Один стиль на обе — менять размеры и hover здесь.
 @mixin more-button($icon-selector, $text-selector) {
   display: flex;
   align-items: center;
@@ -23,9 +21,7 @@
     flex-shrink: 0;
     width: 12px;
     height: 12px;
-    transition:
-      opacity $transition-base,
-      transform $transition-base;
+    transition: opacity $transition-base, transform $transition-base;
   }
 
   #{$text-selector} {

@@ -1,10 +1,3 @@
-// =====================================================
-// ВСЕ СТИЛИ ИКОНОК-КНОПОК ЖИВУТ ТОЛЬКО ЗДЕСЬ.
-// Цвет, прозрачность и анимацию при наведении
-// меняй в _variables.scss ($icon-hover-*).
-// =====================================================
-
-// Состояние «наведён / нажат / в фокусе» — единое для всех иконок
 @mixin icon-button-hover-state {
   background-color: $icon-hover-bg;
   transform: scale($icon-hover-scale);
@@ -14,11 +7,8 @@
   }
 }
 
-// Анимация иконки: переходы + hover
 @mixin icon-button-hover {
-  transition:
-    background-color $transition-base,
-    transform $transition-base;
+  transition: background-color $transition-base, transform $transition-base;
 
   img {
     pointer-events: none;
@@ -36,7 +26,6 @@
   }
 }
 
-// Круглая розовая кнопка с иконкой (бургер, звонок, чат, профиль, сервис, статус)
 @mixin icon-button-base($size: 44px) {
   @include flex-center;
   width: $size;
@@ -57,7 +46,6 @@
   @include icon-button-hover;
 }
 
-// Кнопка-иконка без своего фона (закрыть, поиск)
 @mixin icon-button-plain($size: 40px) {
   @include flex-center;
   width: $size;
@@ -77,17 +65,13 @@
   @include icon-button-hover;
 }
 
-// Контурная иконка без заливки (стрелка в карточке бренда).
-// Внутри кружка при наведении появляется пастельно-розовая заливка.
 @mixin icon-outline($size: 40px) {
   display: block;
   flex-shrink: 0;
   width: $size;
   height: $size;
   border-radius: 50%;
-  transition:
-    background-color $transition-base,
-    transform $transition-base;
+  transition: background-color $transition-base, transform $transition-base;
 
   img {
     width: 100%;

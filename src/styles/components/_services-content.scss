@@ -39,13 +39,12 @@
   display: block;
 }
 
-// ===== Планшет =====
 @media (min-width: $tablet-width) {
   .services__content {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
-    align-items: start; // текст начинается там же, где картинка
+    align-items: start;
     padding: 0 24px;
     margin-top: 24px;
   }
@@ -75,14 +74,13 @@
   }
 }
 
-// ===== Десктоп =====
 @media (min-width: $desktop-width) {
   .services {
     padding-top: 0;
   }
 
   .services__content {
-    align-items: center; // десктоп оставляем как был (подогнан отрицательными margin)
+    align-items: center;
     gap: 32px;
     margin-top: -40px;
     padding-left: 36px;

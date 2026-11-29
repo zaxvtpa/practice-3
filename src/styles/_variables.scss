@@ -1,11 +1,10 @@
-// ===== Цвета =====
 $color-text: #1b1c21;
 $color-muted: #7e7e82;
 $color-accent: #ff3e79;
-$color-accent-light: #ffc5d3; // пастельно-розовый (hover иконок и табов)
+$color-accent-light: #ffc5d3;
 $color-line: #d9fff5;
 $color-background: #f8f8f8;
-$color-background-light: #fdfdfd; // чуть светлее фона (плашка заголовка блока брендов)
+$color-background-light: #fdfdfd;
 $color-white: #fff;
 $color-divider: #e6e6e6;
 $color-element: #41f6d7;
@@ -13,16 +12,13 @@ $color-card-border: #efefef;
 $color-pagination: #b5b6bb;
 $color-pagination-inactive: #ddd;
 
-// ===== Шрифт =====
 $font-family: 'TT Lakes', Arial, Helvetica, sans-serif;
 
-// ===== Брейкпоинты (адаптивы) =====
 $mobile-width: 320px;
 $tablet-width: 768px;
 $desktop-width: 1440px;
 
-// ===== Анимация иконок: меняй здесь, поменяется везде =====
-$icon-hover-bg: $color-accent-light; // цвет кнопки при наведении
-$icon-hover-img-opacity: 0.5; // прозрачность самой svg при наведении
-$icon-hover-scale: 1.08; // небольшое увеличение
+$icon-hover-bg: $color-accent-light;
+$icon-hover-img-opacity: 0.5;
+$icon-hover-scale: 1.08;
 $transition-base: 0.3s ease;

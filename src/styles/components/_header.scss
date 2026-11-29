@@ -25,7 +25,6 @@
     gap: 15px;
   }
 
-  // иконки: стили и hover в components/_icon-button.scss
   &__burger {
     @include icon-button-base(40px);
   }
@@ -34,9 +33,6 @@
     @include icon-button-base(40px);
   }
 
-  // Мобилка 320: прячем то, что появляется только с планшета.
-  // ВАЖНО: эти правила должны стоять ПОСЛЕ &__action,
-  // иначе display:flex из миксина иконки их перебивает.
   &__action--tablet,
   &__divider--tablet,
   &__action-text {
@@ -64,12 +60,10 @@
   }
 }
 
-// при наведении на подпись ("Оставить заявку") иконка тоже реагирует
 .header__action-wrapper:hover .header__action {
   @include icon-button-hover-state;
 }
 
-// ===== Планшет =====
 @media (min-width: $tablet-width) {
   .header {
     &__container {
@@ -86,11 +80,10 @@
   }
 }
 
-// ===== Десктоп =====
 @media (min-width: $desktop-width) {
   .header {
     position: relative;
-    z-index: 2; // выше заголовка, который заезжает вверх отрицательным margin
+    z-index: 2;
     box-shadow: none;
     background-color: transparent;
 
