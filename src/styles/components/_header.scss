@@ -1,0 +1,129 @@
+.header {
+  width: 100%;
+  background-color: $color-white;
+  padding: 20px 0;
+  box-shadow: 0 2px 0 $color-line;
+
+  &__container {
+    min-width: 100%;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  // иконки: стили и hover в components/_icon-button.scss
+  &__burger {
+    @include icon-button-base(40px);
+  }
+
+  &__action {
+    @include icon-button-base(40px);
+  }
+
+  // Мобилка 320: прячем то, что появляется только с планшета.
+  // ВАЖНО: эти правила должны стоять ПОСЛЕ &__action,
+  // иначе display:flex из миксина иконки их перебивает.
+  &__action--tablet,
+  &__divider--tablet,
+  &__action-text {
+    display: none;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+
+    img {
+      height: 50px;
+      width: auto;
+      display: block;
+    }
+  }
+
+  &__divider {
+    width: 2px;
+    height: 32px;
+    background-color: $color-divider;
+    margin: 0 8px;
+  }
+}
+
+// при наведении на подпись ("Оставить заявку") иконка тоже реагирует
+.header__action-wrapper:hover .header__action {
+  @include icon-button-hover-state;
+}
+
+// ===== Планшет =====
+@media (min-width: $tablet-width) {
+  .header {
+    &__container {
+      padding: 0 24px;
+    }
+
+    &__action--tablet {
+      display: flex;
+    }
+
+    &__divider--tablet {
+      display: block;
+    }
+  }
+}
+
+// ===== Десктоп =====
+@media (min-width: $desktop-width) {
+  .header {
+    position: relative;
+    z-index: 2; // выше заголовка, который заезжает вверх отрицательным margin
+    box-shadow: none;
+    background-color: transparent;
+
+    &__container {
+      padding: 0;
+      justify-content: flex-end;
+    }
+
+    &__right {
+      gap: 30px;
+    }
+
+    &__burger,
+    &__left,
+    &__divider,
+    &__action--tablet,
+    &__divider--tablet {
+      display: none;
+    }
+
+    &__action-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    &__action-text {
+      display: block;
+      font-weight: 500;
+      font-size: 16px;
+      color: $color-text;
+      white-space: nowrap;
+    }
+  }
+}

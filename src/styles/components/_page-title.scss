@@ -1,0 +1,35 @@
+.page-title {
+  position: relative;
+  font-size: 28px;
+  font-weight: 700;
+  color: $color-text;
+  margin: 0 0 24px;
+  padding-left: 16px;
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 40px;
+    background-color: $color-element;
+    border-radius: 0 4px 4px 0;
+  }
+}
+
+@media (min-width: $tablet-width) {
+  .page-title {
+    padding-left: 23px;
+  }
+}
+
+@media (min-width: $desktop-width) {
+  .page-title {
+    margin-top: -55px;
+    padding-left: 35px;
+  }
+}

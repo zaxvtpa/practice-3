@@ -1,0 +1,226 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 320px;
+  height: 100vh;
+  padding: 24px 16px;
+  background-color: $color-white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateX(-100%);
+  visibility: hidden; // закрытое меню не светится тенью и не ловит фокус
+  box-shadow: none;
+  transition:
+    transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    visibility 0s linear 0.3s; // прячем после того, как меню уехало
+
+  &--active {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: 16px 0 52px rgba(14, 24, 80, 0.2);
+    transition-delay: 0s;
+  }
+
+  &__top {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+  }
+
+  // иконки: стили и hover в components/_icon-button.scss
+  &__close {
+    @include icon-button-plain(40px);
+  }
+
+  &__search {
+    @include icon-button-plain(40px);
+    margin-left: auto;
+  }
+
+  &__action-btn {
+    @include icon-button-base(40px);
+  }
+
+  &__list {
+    list-style: none;
+    margin: 24px 0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__link {
+    display: block;
+    position: relative;
+    padding: 8px 0;
+    text-decoration: none;
+    color: $color-text;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $color-muted;
+    }
+
+    &--active {
+      color: $color-muted;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: -16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 32px;
+        background-color: $color-element;
+        border-radius: 0 4px 4px 0;
+      }
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    margin-bottom: 200px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  &__contact-link {
+    display: block;
+    margin: 0 0 8px;
+    text-decoration: none;
+    color: $color-text;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  &__phone {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  &__langs {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__lang {
+    text-decoration: none;
+    color: $color-text;
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.3s ease;
+
+    &:hover,
+    &--active {
+      color: $color-muted;
+    }
+  }
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+
+  &--active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+// ===== Десктоп: сайдбар становится постоянной колонкой =====
+@media (min-width: $desktop-width) {
+  .sidebar {
+    height: auto;
+    min-height: 100vh;
+    flex-shrink: 0;
+    transform: none;
+    visibility: visible;
+    position: relative;
+    z-index: auto;
+    box-shadow: none;
+
+    &__top {
+      justify-content: space-between;
+    }
+
+    &__close {
+      display: none;
+    }
+
+    &__action-btn {
+      margin-right: 10px;
+      // на десктопе у иконок сайдбара нет розовой подложки, пока не навели
+      background-color: transparent;
+
+      &:last-child {
+        margin-right: 0;
+      }
+
+      img {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    &__list {
+      margin: 25px 0 auto;
+      gap: 12px;
+    }
+
+    &__link--active::before {
+      height: 34px;
+      z-index: 2;
+    }
+
+    &__bottom {
+      margin-bottom: 0;
+    }
+
+    &__contact-link {
+      margin-top: 8px;
+    }
+
+    &__phone {
+      font-size: 23px;
+      margin-top: 12px;
+    }
+
+    &__langs {
+      margin-top: 35px;
+    }
+
+    &__lang {
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+  }
+}

@@ -1,0 +1,101 @@
+// =====================================================
+// ВСЕ СТИЛИ ИКОНОК-КНОПОК ЖИВУТ ТОЛЬКО ЗДЕСЬ.
+// Цвет, прозрачность и анимацию при наведении
+// меняй в _variables.scss ($icon-hover-*).
+// =====================================================
+
+// Состояние «наведён / нажат / в фокусе» — единое для всех иконок
+@mixin icon-button-hover-state {
+  background-color: $icon-hover-bg;
+  transform: scale($icon-hover-scale);
+
+  img {
+    opacity: $icon-hover-img-opacity;
+  }
+}
+
+// Анимация иконки: переходы + hover
+@mixin icon-button-hover {
+  transition:
+    background-color $transition-base,
+    transform $transition-base;
+
+  img {
+    pointer-events: none;
+    transition: opacity $transition-base;
+  }
+
+  &:hover,
+  &:active {
+    @include icon-button-hover-state;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $icon-hover-bg;
+    outline-offset: 2px;
+  }
+}
+
+// Круглая розовая кнопка с иконкой (бургер, звонок, чат, профиль, сервис, статус)
+@mixin icon-button-base($size: 44px) {
+  @include flex-center;
+  width: $size;
+  height: $size;
+  padding: 0;
+  border: none;
+  border-radius: 50px;
+  background-color: $color-accent;
+  cursor: pointer;
+  overflow: hidden;
+
+  img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+
+  @include icon-button-hover;
+}
+
+// Кнопка-иконка без своего фона (закрыть, поиск)
+@mixin icon-button-plain($size: 40px) {
+  @include flex-center;
+  width: $size;
+  height: $size;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+
+  img {
+    width: $size;
+    height: $size;
+    object-fit: contain;
+  }
+
+  @include icon-button-hover;
+}
+
+// Контурная иконка без заливки (стрелка в карточке бренда).
+// Внутри кружка при наведении появляется пастельно-розовая заливка.
+@mixin icon-outline($size: 40px) {
+  display: block;
+  flex-shrink: 0;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  transition:
+    background-color $transition-base,
+    transform $transition-base;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@mixin icon-outline-hover-state {
+  background-color: $icon-hover-bg;
+  transform: scale($icon-hover-scale);
+}

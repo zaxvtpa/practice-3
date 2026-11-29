@@ -1,0 +1,179 @@
+// Блок «Ремонт техники различных брендов».
+// Телефон (<768): слайдер Swiper, 9 карточек, точки, без кнопки.
+// Планшет (768+): сетка 3 колонки, свёрнуто 2 ряда (6 шт).
+// Десктоп (1440+): сетка 4 колонки, свёрнуто 2 ряда (8 шт).
+// Развёрнуто: все 11 карточек. Спец-селекторы `.brands .xxx` нужны,
+// чтобы перебить стили swiper/css, который подключается после наших.
+
+.brands {
+  margin-top: 32px;
+  background-color: $color-background;
+
+  &__title {
+    padding: 16px;
+    background-color: $color-background-light;
+    border-top: 1px solid $color-line; // тонкая бирюзовая линия сверху
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: $color-muted;
+  }
+
+  &__body {
+    padding: 16px 0 32px;
+  }
+
+  // ----- телефон: слайдер -----
+  .brands__list {
+    list-style: none;
+  }
+
+  .brands__item {
+    width: 240px;
+
+    // на телефоне по макету 9 карточек, 10-я и 11-я только для раскрытой сетки
+    &:nth-child(n + 10) {
+      display: none;
+    }
+  }
+
+  &__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 72px;
+    padding: 0 16px;
+    background-color: $color-white;
+    border: 1px solid $color-card-border;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  &__logo {
+    width: auto;
+    height: auto;
+    max-width: calc(100% - 56px);
+    object-fit: contain;
+  }
+
+  &__arrow {
+    @include icon-outline(40px);
+  }
+
+  &__card:hover &__arrow,
+  &__card:focus-visible &__arrow {
+    @include icon-outline-hover-state;
+  }
+
+  &__card:focus-visible {
+    outline: 2px solid $icon-hover-bg;
+    outline-offset: 2px;
+  }
+
+  // точки слайдера
+  .brands__swiper .brands__pagination {
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+
+    .swiper-pagination-bullet {
+      width: 12px;
+      height: 12px;
+      margin: 0;
+      background-color: $color-pagination-inactive;
+      opacity: 1;
+    }
+
+    .swiper-pagination-bullet-active {
+      background-color: $color-pagination;
+    }
+  }
+
+  // кнопка «Показать все / Скрыть» на телефоне не нужна
+  &__toggle {
+    display: none;
+  }
+}
+
+// ===== Планшет и выше: сетка вместо слайдера =====
+@media (min-width: $tablet-width) {
+  .brands {
+    &__title {
+      padding: 20px 24px;
+    }
+
+    &__body {
+      padding: 24px 24px 32px;
+    }
+
+    .brands__swiper .brands__pagination {
+      display: none;
+    }
+
+    .brands__list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 24px;
+      transform: none;
+    }
+
+    .brands__item {
+      width: auto;
+      margin: 0;
+    }
+
+    // свёрнуто: 2 ряда по 3 карточки
+    &:not(.brands--expanded) .brands__item:nth-child(n + 7) {
+      display: none;
+    }
+
+    // развёрнуто: показываем все 11
+    &--expanded .brands__item:nth-child(n + 10) {
+      display: block;
+    }
+
+    // кнопка — тот же стиль, что у «Читать далее» (см. миксин more-button)
+    &__toggle {
+      @include more-button('.brands__toggle-icon', '.brands__toggle-text');
+      margin-top: 24px;
+      padding: 0;
+      border: none;
+      background: none;
+    }
+
+    // развёрнуто: иконка смотрит вверх
+    &--expanded &__toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    &--expanded &__toggle:hover &__toggle-icon {
+      transform: rotate(180deg) scale($icon-hover-scale);
+    }
+  }
+}
+
+// ===== Десктоп: 4 колонки, свёрнуто 2 ряда по 4 =====
+@media (min-width: $desktop-width) {
+  .brands {
+    &__title,
+    &__body {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+
+    .brands__list {
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 32px;
+    }
+
+    // перебиваем правило планшета: тут свёрнуто 8, а не 6
+    &:not(.brands--expanded) .brands__item:nth-child(n + 7):nth-child(-n + 8) {
+      display: block;
+    }
+  }
+}
