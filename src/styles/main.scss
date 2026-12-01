@@ -1,11 +1,15 @@
-@import './variables';
-@import './mixins';
-@import './components/icon-button';
-@import './base';
+@use './variables';
+@use './mixins';
+@use './base';
 
-@import './components/header';
-@import './components/page-title';
-@import './components/tabs';
-@import './components/services-content';
-@import './components/brands';
-@import './components/sidebar';
+@use './components/header';
+@use './components/page-title';
+@use './components/tabs';
+@use './components/services-content';
+@use './components/button';
+@use './components/brands';
+@use './components/devices';
+@use './components/prices';
+@use './components/modal';
+@use './components/footer';
+@use './components/sidebar';

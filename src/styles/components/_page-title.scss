@@ -1,3 +1,7 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use './icon-button' as *;
+
 .page-title {
   position: relative;
   font-size: 28px;

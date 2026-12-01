@@ -1,0 +1,58 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use './icon-button' as *;
+
+// Подвал страницы: © CPS, политика конфиденциальности, дисклеймер.
+// Телефон: всё по центру в столбик. Планшет и десктоп: три колонки.
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 32px 16px;
+  border-top: 1px solid $color-line; // тонкая бирюзовая линия, как у блоков выше
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  color: $color-muted;
+
+  &__link {
+    color: inherit;
+    text-decoration: none;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-text;
+    }
+  }
+
+  &__disclaimer {
+    max-width: 280px;
+  }
+}
+
+@media (min-width: $tablet-width) {
+  .footer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 24px;
+    padding: 32px 24px;
+    text-align: left;
+
+    &__disclaimer {
+      justify-self: end;
+      max-width: 240px;
+      text-align: right;
+    }
+  }
+}
+
+@media (min-width: $desktop-width) {
+  .footer {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+}

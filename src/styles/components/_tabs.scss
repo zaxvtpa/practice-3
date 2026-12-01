@@ -1,3 +1,7 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use './icon-button' as *;
+
 .tabs {
   margin-top: 24px;
   margin-bottom: 24px;
@@ -25,9 +29,12 @@
     border: 3px solid transparent;
     border-radius: 8px;
     cursor: pointer;
-    transition: color $transition-base, background-color $transition-base,
+    transition:
+      color $transition-base,
+      background-color $transition-base,
       border-color $transition-base;
 
+    // наведение / нажатие — бирюзовый
     &:hover,
     &:active {
       color: $color-text;
@@ -39,6 +46,7 @@
       outline-offset: 2px;
     }
 
+    // выбранный таб — фиксируется после клика (как был: белый с бирюзовой рамкой)
     &--active,
     &--active:hover,
     &--active:active {

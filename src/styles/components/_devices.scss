@@ -1,0 +1,148 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use './icon-button' as *;
+
+// Блок «Ремонт различных видов техники».
+// Телефон (<768): слайдер Swiper, 9 карточек, точки.
+// Планшет (768+): сетка 3 колонки, свёрнуто 1 ряд (3 шт).
+// Десктоп (1440+): сетка 4 колонки, свёрнуто 1 ряд (4 шт).
+// Развёрнуто (devices--expanded): все 9 карточек.
+// Селекторы `.devices .xxx` нужны, чтобы перебить swiper/css.
+
+.devices {
+  margin-top: 32px;
+  background-color: $color-background;
+
+  &__title {
+    @include panel-title;
+  }
+
+  &__body {
+    @include panel-body;
+  }
+
+  .devices__list {
+    box-sizing: border-box;
+    list-style: none;
+  }
+
+  .devices__item {
+    width: 250px;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 160px;
+    padding: 16px;
+    background-color: $color-white;
+    border: 1px solid $color-card-border;
+    border-radius: 8px;
+    text-decoration: none;
+    color: $color-text;
+  }
+
+  &__name {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  &__arrow {
+    align-self: flex-end;
+    @include icon-outline(40px);
+  }
+
+  &__card:hover &__arrow,
+  &__card:focus-visible &__arrow {
+    @include icon-outline-hover-state;
+  }
+
+  &__card:focus-visible {
+    outline: 2px solid $icon-hover-bg;
+    outline-offset: 2px;
+  }
+
+  // точки слайдера
+  .devices__swiper .devices__pagination {
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+
+    .swiper-pagination-bullet {
+      width: 12px;
+      height: 12px;
+      margin: 0;
+      background-color: $color-pagination-inactive;
+      opacity: 1;
+    }
+
+    .swiper-pagination-bullet-active {
+      background-color: $color-pagination;
+    }
+  }
+
+  &__toggle {
+    display: none;
+  }
+}
+
+// ===== Планшет и выше =====
+@media (min-width: $tablet-width) {
+  .devices {
+    .devices__swiper .devices__pagination {
+      display: none;
+    }
+
+    .devices__list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 24px;
+      transform: none;
+    }
+
+    .devices__item {
+      width: auto;
+      margin: 0;
+    }
+
+    // свёрнуто: один ряд из 3
+    &:not(.devices--expanded) .devices__item:nth-child(n + 4) {
+      display: none;
+    }
+
+    &__toggle {
+      margin-top: 24px;
+      padding: 0;
+      border: none;
+      background: none;
+      font: inherit;
+      @include more-button('.devices__toggle-icon', '.devices__toggle-text');
+    }
+
+    &--expanded &__toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    &--expanded &__toggle:hover &__toggle-icon {
+      transform: rotate(180deg) scale($icon-hover-scale);
+    }
+  }
+}
+
+// ===== Десктоп: 4 колонки, свёрнуто 1 ряд из 4 =====
+@media (min-width: $desktop-width) {
+  .devices {
+    .devices__list {
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 32px;
+    }
+
+    &:not(.devices--expanded) .devices__item:nth-child(4) {
+      display: block;
+    }
+  }
+}

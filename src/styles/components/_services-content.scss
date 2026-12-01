@@ -1,3 +1,7 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use './icon-button' as *;
+
 .services {
   padding: 24px 0;
 }
@@ -26,10 +30,33 @@
 }
 
 .services__more {
-  @include more-button('.services__more-icon', '.services__more-text');
   margin-top: 12px;
   margin-left: 8px;
   padding: 0 16px;
+  border: none;
+  background: none;
+  font: inherit;
+  @include more-button('.services__more-icon', '.services__more-text');
+}
+
+// «Читать далее» нажато: показываем скрытый текст (на десктопе он и так виден),
+// иконка смотрит вверх, надпись меняется на «Скрыть» в main.js
+.services--expanded {
+  .services__text--tablet {
+    display: block;
+  }
+
+  .services__text--desktop {
+    display: inline;
+  }
+
+  .services__more-icon {
+    transform: rotate(180deg);
+  }
+
+  .services__more:hover .services__more-icon {
+    transform: rotate(180deg) scale($icon-hover-scale);
+  }
 }
 
 .services__image {
@@ -39,12 +66,13 @@
   display: block;
 }
 
+// ===== Планшет =====
 @media (min-width: $tablet-width) {
   .services__content {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
-    align-items: start;
+    align-items: start; // текст начинается там же, где картинка
     padding: 0 24px;
     margin-top: 24px;
   }
@@ -67,27 +95,27 @@
 
   .services__image {
     width: 100%;
-    height: 100%;
+    height: auto; // не растягиваем под текст — раскрытие «Читать далее» картинку не меняет
+    align-self: start;
     max-height: 400px;
     border-radius: 8px;
     margin: 0;
   }
 }
 
+// ===== Десктоп =====
 @media (min-width: $desktop-width) {
   .services {
     padding-top: 0;
   }
 
+  // Раньше тут стояли отрицательные margin (-40px) и выравнивание по центру:
+  // на экранах шире 1440 табы умещались в одну строку, и картинка наезжала на них,
+  // а текст съезжал на середину картинки. Теперь оба блока начинаются с одной линии.
   .services__content {
-    align-items: center;
     gap: 32px;
-    margin-top: -40px;
+    margin-top: 0;
     padding-left: 36px;
-  }
-
-  .services__info {
-    margin-top: -40px;
   }
 
   .services__text--desktop {

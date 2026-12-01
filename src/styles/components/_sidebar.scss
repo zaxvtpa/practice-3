@@ -1,3 +1,7 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use './icon-button' as *;
+
 .sidebar {
   position: fixed;
   top: 0;
@@ -5,15 +9,20 @@
   z-index: 100;
   width: 320px;
   height: 100vh;
-  padding: 24px 16px;
+  height: 100dvh; // на телефоне не уходит под панель браузера
+  padding: 24px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto; // на низких экранах меню прокручивается, а не обрезается
   background-color: $color-white;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transform: translateX(-100%);
-  visibility: hidden;
+  visibility: hidden; // закрытое меню не светится тенью и не ловит фокус
   box-shadow: none;
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, visibility 0s linear 0.3s;
+  transition:
+    transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    visibility 0s linear 0.3s; // прячем после того, как меню уехало
 
   &--active {
     transform: translateX(0);
@@ -30,13 +39,14 @@
     gap: 12px;
   }
 
+  // иконки: стили и hover в components/_icon-button.scss
   &__close {
     @include icon-button-plain(40px);
   }
 
   &__search {
-    @include icon-button-plain(40px);
     margin-left: auto;
+    @include icon-button-plain(40px);
   }
 
   &__action-btn {
@@ -45,7 +55,7 @@
 
   &__list {
     list-style: none;
-    margin: 24px 0 auto;
+    margin: 24px 0;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -86,8 +96,7 @@
   &__bottom {
     display: flex;
     flex-direction: column;
-    margin-top: auto;
-    margin-bottom: 200px;
+    margin-top: auto; // низ меню (иконки, почта, телефон, языки) всегда у нижнего края
   }
 
   &__actions {
@@ -142,7 +151,9 @@
   z-index: 90;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
 
   &--active {
     opacity: 1;
@@ -150,14 +161,21 @@
   }
 }
 
+// ===== Десктоп: сайдбар становится постоянной колонкой =====
 @media (min-width: $desktop-width) {
   .sidebar {
-    height: auto;
-    min-height: 100vh;
+    // Меню «едет» за прокруткой: колонка высотой в экран прилипает к верху окна,
+    // поэтому иконки, почта, телефон и языки всегда видны внизу экрана.
+    position: sticky;
+    top: 0;
+    align-self: flex-start; // без этого flex растянет колонку на всю страницу и sticky не сработает
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow-y: auto; // на низком экране меню прокручивается внутри себя
     flex-shrink: 0;
     transform: none;
     visibility: visible;
-    position: relative;
     z-index: auto;
     box-shadow: none;
 
@@ -171,6 +189,7 @@
 
     &__action-btn {
       margin-right: 10px;
+      // на десктопе у иконок сайдбара нет розовой подложки, пока не навели
       background-color: transparent;
 
       &:last-child {
@@ -191,10 +210,6 @@
     &__link--active::before {
       height: 34px;
       z-index: 2;
-    }
-
-    &__bottom {
-      margin-bottom: 0;
     }
 
     &__contact-link {

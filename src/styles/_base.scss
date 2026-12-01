@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 @font-face {
   font-family: 'TT Lakes';
   src: url('../assets/fonts/TTLakes-Regular.woff') format('woff');
@@ -45,6 +47,7 @@ button {
   font-family: inherit;
 }
 
+// ===== Общий каркас страницы =====
 @media (min-width: $desktop-width) {
   .page-wrapper {
     display: flex;

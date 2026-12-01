@@ -1,0 +1,48 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+@use './icon-button' as *;
+
+// Розовая кнопка-«таблетка» с шевроном: «Отправить», «Заказать».
+// Шеврон рисуется маской из /images/dropdown.svg и красится в цвет текста.
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 32px;
+  padding: 0 16px 0 20px;
+  border: none;
+  border-radius: 50px;
+  background-color: $color-accent;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: $color-white;
+  cursor: pointer;
+  transition:
+    background-color $transition-base,
+    color $transition-base;
+
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+    width: 7px;
+    height: 10px;
+    background-color: currentColor;
+    -webkit-mask: url('/images/dropdown.svg') no-repeat center / contain;
+    mask: url('/images/dropdown.svg') no-repeat center / contain;
+  }
+
+  &:hover,
+  &:active {
+    background-color: $icon-hover-bg;
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $icon-hover-bg;
+    outline-offset: 2px;
+  }
+}
