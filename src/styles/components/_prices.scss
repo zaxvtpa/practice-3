@@ -2,6 +2,10 @@
 @use '../mixins' as *;
 @use './icon-button' as *;
 
+// Ширина колонки с кнопкой «Заказать». Одинаковая у шапки и у строк,
+// иначе колонки «Цена» и «Срок» в шапке съезжают относительно строк.
+$prices-order-col: 132px;
+
 // Блок «Цены на услуги».
 // Телефон (<768): слайдер Swiper — каждая услуга карточкой, 5 точек.
 // Планшет и десктоп: таблица (шапка + 5 строк).
@@ -138,7 +142,7 @@
     &__head,
     .prices__item {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 120px 120px max-content;
+      grid-template-columns: minmax(0, 1fr) 120px 120px $prices-order-col;
       grid-template-areas: none;
       align-items: center;
       gap: 0 16px;
@@ -205,7 +209,7 @@
   .prices {
     &__head,
     .prices__item {
-      grid-template-columns: minmax(0, 1fr) 236px 236px max-content;
+      grid-template-columns: minmax(0, 1fr) 236px 236px $prices-order-col;
     }
   }
 }
